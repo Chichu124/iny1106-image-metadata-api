@@ -1,7 +1,15 @@
 $ErrorActionPreference = "Stop"
 
-$accountId = "286823679176"
-$region = "us-east-1"
+$region = if ($env:AWS_DEFAULT_REGION) { $env:AWS_DEFAULT_REGION } else { "us-east-1" }
+try {
+    $caller = aws sts get-caller-identity | ConvertFrom-Json
+    $accountId = $caller.Account
+    Write-Host "Detectada cuenta AWS: $accountId"
+} catch {
+    $accountId = "339713096135"
+    Write-Host "Usando cuenta fallback: $accountId"
+}
+
 $bucketName = "my-image-storage-bucket-$accountId"
 $tableName = "ImageMetadata"
 $labRoleArn = "arn:aws:iam::$accountId`:role/LabRole"

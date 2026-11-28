@@ -63,7 +63,7 @@
             font-size: 13.5px;
             text-align: justify;
         }
-        ul {
+        ul, ol {
             margin-top: 5px;
             margin-bottom: 15px;
             padding-left: 25px;
@@ -74,7 +74,7 @@
             page-break-inside: avoid;
         }
         .figure img {
-            max-width: 95%;
+            max-width: 98%;
             border: 1px solid #dcdde1;
             border-radius: 4px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.08);
@@ -119,14 +119,6 @@
         code {
             font-family: Consolas, 'Courier New', monospace;
         }
-        .badge {
-            background: #27ae60;
-            color: white;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-        }
         .page-break {
             page-break-before: always;
         }
@@ -148,7 +140,7 @@
         <div>
             <strong>Ponderación:</strong> 35% de la Nota Final<br>
             <strong>Región AWS:</strong> us-east-1 (N. Virginia)<br>
-            <strong>Account ID:</strong> 286823679176 (Learner Lab)
+            <strong>Account ID:</strong> 339713096135 (Learner Lab)
         </div>
     </div>
 
@@ -168,13 +160,13 @@
     </p>
     <ul>
         <li><strong>Nomenclatura solicitada:</strong> Iniciar con <code>my-image-storage-bucket</code>.</li>
-        <li><strong>Nombre implementado:</strong> <code>my-image-storage-bucket-286823679176</code> (incorporando el ID de cuenta para garantizar unicidad global).</li>
+        <li><strong>Nombre implementado:</strong> <code>my-image-storage-bucket-339713096135</code> (incorporando el ID de cuenta para garantizar unicidad global).</li>
         <li><strong>Región:</strong> <code>us-east-1</code>.</li>
     </ul>
 
     <div class="figure">
         <img src="img/01_s3_bucket_objects.png" alt="S3 Bucket">
-        <div class="caption">Figura 2.1: Bucket S3 creado con el archivo <code>80adf0c1485c4983a0941538b6ca17da.jpg</code> subido mediante la API.</div>
+        <div class="caption">Figura 2.1: Bucket S3 creado con el archivo <code>7e0c492ebf114128b49b841021293ce2.jpg</code> subido mediante la API.</div>
     </div>
 
     <h2 class="section-title">3. Indicador IE2.2.2: Creación de la Tabla DynamoDB (10%)</h2>
@@ -194,54 +186,106 @@
 
     <div class="page-break"></div>
 
-    <h2 class="section-title">4. Indicador IE2.1.1: Despliegue de Funciones AWS Lambda (30%)</h2>
+    <h2 class="section-title">4. Indicador IE2.1.1: Despliegue y Configuración Completa de Funciones AWS Lambda (30%)</h2>
     <p>
-        Se implementaron y desplegaron dos funciones serverless desarrolladas en Python 3.12, asociadas al rol de ejecución <code>LabRole</code> con un tiempo de espera configurado de 30 segundos.
+        Se implementaron y configuraron de forma completa ambas funciones serverless desarrolladas en <strong>Python 3.12</strong>, asociadas al rol de ejecución seguro <code>LabRole</code> con un tiempo de espera (**Timeout**) configurado de 30 segundos, memoria de 128 MB y sus variables de entorno respectivas.
     </p>
 
+    <table>
+        <tr>
+            <th>Parámetro</th>
+            <th>Función <code>upload_image</code></th>
+            <th>Función <code>get_image_metadata</code></th>
+        </tr>
+        <tr>
+            <td><strong>Runtime</strong></td>
+            <td>Python 3.12 (x86_64)</td>
+            <td>Python 3.12 (x86_64)</td>
+        </tr>
+        <tr>
+            <td><strong>Handler</strong></td>
+            <td><code>upload_image.upload_image</code></td>
+            <td><code>get_image_metadata.get_image_metadata</code></td>
+        </tr>
+        <tr>
+            <td><strong>Tiempo de espera (Timeout)</strong></td>
+            <td><strong>30 segundos</strong></td>
+            <td><strong>30 segundos</strong></td>
+        </tr>
+        <tr>
+            <td><strong>Memoria Asignada</strong></td>
+            <td>128 MB</td>
+            <td>128 MB</td>
+        </tr>
+        <tr>
+            <td><strong>Rol IAM</strong></td>
+            <td><code>arn:aws:iam::339713096135:role/LabRole</code></td>
+            <td><code>arn:aws:iam::339713096135:role/LabRole</code></td>
+        </tr>
+        <tr>
+            <td><strong>Variables de Entorno</strong></td>
+            <td><code>BUCKET_NAME = my-image-storage-bucket-339713096135</code><br><code>TABLE_NAME = ImageMetadata</code></td>
+            <td><code>TABLE_NAME = ImageMetadata</code></td>
+        </tr>
+    </table>
+
     <h3 class="subsection-title">4.1 Función upload_image</h3>
-    <ul>
-        <li><strong>Runtime:</strong> Python 3.12 (x86_64) | <strong>Timeout:</strong> 30 segundos</li>
-        <li><strong>Variables de Entorno:</strong> <code>BUCKET_NAME = my-image-storage-bucket-286823679176</code>, <code>TABLE_NAME = ImageMetadata</code></li>
-    </ul>
     <div class="figure">
         <img src="img/03_lambda_upload_image_code.png" alt="upload_image Code">
-        <div class="caption">Figura 4.1: Vista general y código desplegado de la función upload_image.</div>
+        <div class="caption">Figura 4.1: Código fuente de la función upload_image en el editor de la consola AWS.</div>
     </div>
     <div class="figure">
-        <img src="img/04_lambda_upload_image_env_vars.png" alt="upload_image Env Vars">
-        <div class="caption">Figura 4.2: Variables de entorno configuradas en upload_image.</div>
+        <img src="img/04_lambda_upload_image_general_config.png" alt="upload_image General Config">
+        <div class="caption">Figura 4.2: Detalle de Configuración General de upload_image (Tiempo de espera: 30s, Memoria: 128 MB).</div>
+    </div>
+    <div class="figure">
+        <img src="img/05_lambda_upload_image_env_vars.png" alt="upload_image Env Vars">
+        <div class="caption">Figura 4.3: Variables de entorno configuradas en upload_image (BUCKET_NAME y TABLE_NAME).</div>
+    </div>
+    <div class="figure">
+        <img src="img/06_lambda_upload_image_role_permissions.png" alt="upload_image Role">
+        <div class="caption">Figura 4.4: Rol de ejecución LabRole y política de recurso para invocación desde API Gateway.</div>
     </div>
 
+    <div class="page-break"></div>
+
     <h3 class="subsection-title">4.2 Función get_image_metadata</h3>
-    <ul>
-        <li><strong>Runtime:</strong> Python 3.12 (x86_64) | <strong>Timeout:</strong> 30 segundos</li>
-        <li><strong>Variables de Entorno:</strong> <code>TABLE_NAME = ImageMetadata</code></li>
-    </ul>
     <div class="figure">
-        <img src="img/05_lambda_get_image_metadata_code.png" alt="get_image_metadata Code">
-        <div class="caption">Figura 4.3: Vista general y código desplegado de la función get_image_metadata.</div>
+        <img src="img/07_lambda_get_image_metadata_code.png" alt="get_image_metadata Code">
+        <div class="caption">Figura 4.5: Código fuente de la función get_image_metadata en el editor de la consola AWS.</div>
+    </div>
+    <div class="figure">
+        <img src="img/08_lambda_get_image_metadata_general_config.png" alt="get_image_metadata General Config">
+        <div class="caption">Figura 4.6: Detalle de Configuración General de get_image_metadata (Tiempo de espera: 30s, Memoria: 128 MB).</div>
+    </div>
+    <div class="figure">
+        <img src="img/09_lambda_get_image_metadata_env_vars.png" alt="get_image_metadata Env Vars">
+        <div class="caption">Figura 4.7: Variable de entorno configurada en get_image_metadata (TABLE_NAME = ImageMetadata).</div>
+    </div>
+    <div class="figure">
+        <img src="img/10_lambda_get_image_metadata_role_permissions.png" alt="get_image_metadata Role">
+        <div class="caption">Figura 4.8: Rol de ejecución LabRole y política de recurso para invocación desde API Gateway.</div>
     </div>
 
     <div class="page-break"></div>
 
     <h2 class="section-title">5. Indicador IE2.2.3: Configuración de AWS API Gateway (15%)</h2>
     <p>
-        Se configuró un API REST denominado <code>ImageMetadataAPI</code> (ID: <code>er6bwcycph</code>) desplegado en el Stage <code>prod</code>:
+        Se configuró un API REST denominado <code>ImageMetadataAPI</code> (ID: <code>oixu8nzmi7</code>) desplegado en el Stage <code>prod</code>:
     </p>
     <ul>
         <li><strong>POST /upload:</strong> Integración Proxy hacia <code>upload_image</code>.</li>
         <li><strong>GET /metadata/{image_id}:</strong> Integración Proxy hacia <code>get_image_metadata</code> con parámetro de ruta <code>{image_id}</code>.</li>
-        <li><strong>Invoke URL:</strong> <code>https://er6bwcycph.execute-api.us-east-1.amazonaws.com/prod</code></li>
+        <li><strong>Invoke URL:</strong> <code>https://oixu8nzmi7.execute-api.us-east-1.amazonaws.com/prod</code></li>
     </ul>
 
     <div class="figure">
-        <img src="img/06_api_gateway_resources.png" alt="API Gateway Resources">
-        <div class="caption">Figura 5.1: Estructura de recursos y métodos en Amazon API Gateway.</div>
+        <img src="img/11_api_gateway_resources.png" alt="API Gateway Resources">
+        <div class="caption">Figura 5.1: Estructura de recursos y métodos en Amazon API Gateway (/upload y /metadata/{image_id}).</div>
     </div>
     <div class="figure">
-        <img src="img/07_api_gateway_stages_prod.png" alt="API Gateway Stages">
-        <div class="caption">Figura 5.2: Despliegue en Stage prod con la URL de invocación base.</div>
+        <img src="img/12_api_gateway_stages_prod.png" alt="API Gateway Stages">
+        <div class="caption">Figura 5.2: Despliegue en Stage prod con la URL de invocación base activa.</div>
     </div>
 
     <h2 class="section-title">6. Indicador IE2.3.1: Pruebas de Funcionamiento de la API con Postman (20%)</h2>
@@ -260,37 +304,32 @@
             <td><strong>Subida (Upload)</strong></td>
             <td><code>/upload</code></td>
             <td><code>POST</code></td>
-            <td>HTTP 200 OK: <code>{"message": "Image uploaded successfully!", "url": "https://.../8c362766efbe489389a42ca6b7929e60.jpg"}</code></td>
+            <td>HTTP 200 OK: <code>{"message": "Image uploaded successfully!", "url": "https://.../7e0c492ebf114128b49b841021293ce2.jpg"}</code></td>
         </tr>
         <tr>
             <td><strong>Consulta (Metadata)</strong></td>
             <td><code>/metadata/{image_id}</code></td>
             <td><code>GET</code></td>
-            <td>HTTP 200 OK: <code>{"url": "...", "size": 122904.0, "image_id": "8c362766efbe489389a42ca6b7929e60"}</code></td>
+            <td>HTTP 200 OK: <code>{"url": "...", "size": 122904.0, "image_id": "7e0c492ebf114128b49b841021293ce2"}</code></td>
         </tr>
     </table>
 
     <h3 class="subsection-title">6.1 Evidencia en Postman: Carga de Imagen (POST /upload)</h3>
     <p>
-        Se realizó la petición <code>POST</code> enviando la imagen binaria hacia <code>https://er6bwcycph.execute-api.us-east-1.amazonaws.com/prod/upload</code>, obteniendo un código de estado <strong>200 OK</strong> y la URL persistida en S3.
+        Se realizó la petición <code>POST</code> enviando la imagen binaria hacia <code>https://oixu8nzmi7.execute-api.us-east-1.amazonaws.com/prod/upload</code>, obteniendo un código de estado <strong>200 OK</strong> y la URL persistida en S3.
     </p>
     <div class="figure">
-        <img src="img/10_postman_test_post_upload.png" alt="Postman POST Upload">
+        <img src="img/13_postman_test_post_upload.png" alt="Postman POST Upload">
         <div class="caption">Figura 6.1: Prueba exitosa en Postman enviando la solicitud POST al endpoint /upload con código 200 OK.</div>
     </div>
 
     <h3 class="subsection-title">6.2 Evidencia en Postman: Obtención de Metadatos (GET /metadata/{image_id})</h3>
     <p>
-        Se realizó la consulta parametrizada <code>GET</code> hacia <code>https://er6bwcycph.execute-api.us-east-1.amazonaws.com/prod/metadata/8c362766efbe489389a42ca6b7929e60</code>, recuperando los metadatos desde DynamoDB con código <strong>200 OK</strong>.
+        Se realizó la consulta parametrizada <code>GET</code> hacia <code>https://oixu8nzmi7.execute-api.us-east-1.amazonaws.com/prod/metadata/{image_id}</code>, recuperando los metadatos desde DynamoDB con código <strong>200 OK</strong>.
     </p>
     <div class="figure">
-        <img src="img/11_postman_test_get_metadata.png" alt="Postman GET Metadata">
+        <img src="img/14_postman_test_get_metadata.png" alt="Postman GET Metadata">
         <div class="caption">Figura 6.2: Prueba exitosa en Postman consultando los metadatos en DynamoDB mediante el método GET con código 200 OK.</div>
-    </div>
-
-    <div class="figure">
-        <img src="img/09_api_test_get_metadata_browser.png" alt="API Response Browser">
-        <div class="caption">Figura 6.3: Validación complementaria en navegador web de la respuesta JSON del endpoint GET.</div>
     </div>
 
     <div class="page-break"></div>
@@ -302,30 +341,31 @@
         La inspección de CloudWatch Logs demuestra una ejecución impecable con <strong>0 errores</strong> y tiempos de respuesta óptimos:
     </p>
     <pre><code>=== Log Real de upload_image ===
-INIT_START Runtime Version: python:3.12.mainlinev2.v82
-START RequestId: cadb4abc-7ca6-4495-bcbb-83e702ab4045 Version: $LATEST
-END RequestId: cadb4abc-7ca6-4495-bcbb-83e702ab4045
-REPORT Duration: 516.83 ms | Billed Duration: 942 ms | Memory: 128 MB | Max Memory Used: 96 MB | Init Duration: 424.24 ms
+INIT_START Runtime Version: python:3.12.mainlinev2.v86
+START RequestId: dfb3d621-a54b-457e-867f-5dc25a9e7dc8 Version: $LATEST
+END RequestId: dfb3d621-a54b-457e-867f-5dc25a9e7dc8
+REPORT Duration: 553.33 ms | Billed Duration: 993 ms | Memory: 128 MB | Max Memory Used: 96 MB | Init Duration: 439.25 ms
 
 === Log Real de get_image_metadata ===
-START RequestId: af9c49a7-b6b7-4317-a36f-f63104bbfd92 Version: $LATEST
-Received image_id: 80adf0c1485c4983a0941538b6ca17da
-END RequestId: af9c49a7-b6b7-4317-a36f-f63104bbfd92
-REPORT Duration: 274.84 ms | Billed Duration: 740 ms | Memory: 128 MB | Max Memory Used: 90 MB | Init Duration: 464.79 ms</code></pre>
+INIT_START Runtime Version: python:3.12.mainlinev2.v86
+START RequestId: 4ae8e851-e1b0-4e0f-bebd-146eaceb56cf Version: $LATEST
+Received image_id: 7e0c492ebf114128b49b841021293ce2
+END RequestId: 4ae8e851-e1b0-4e0f-bebd-146eaceb56cf
+REPORT Duration: 289.31 ms | Billed Duration: 822 ms | Memory: 128 MB | Max Memory Used: 90 MB | Init Duration: 532.10 ms</code></pre>
 
     <div class="figure">
-        <img src="img/14_cloudwatch_monitoring_dashboard_metrics.png" alt="CloudWatch General Dashboard">
-        <div class="caption">Figura 7.1: Panel general de monitoreo de CloudWatch en AWS Lambda con métricas de invocaciones, duración y 0% de errores.</div>
+        <img src="img/15_cloudwatch_log_stream_upload_image.png" alt="CloudWatch Log Stream upload_image">
+        <div class="caption">Figura 7.1: Flujo de eventos de registro (Log Stream) en CloudWatch de la función upload_image durante la subida en vivo.</div>
     </div>
 
     <div class="figure">
-        <img src="img/12_cloudwatch_log_stream_upload_image.png" alt="CloudWatch Log Stream upload_image">
-        <div class="caption">Figura 7.2: Flujo de eventos de registro (Log Stream) en CloudWatch de la función upload_image durante la subida en vivo.</div>
+        <img src="img/16_cloudwatch_log_stream_get_metadata.png" alt="CloudWatch Log Stream get_image_metadata">
+        <div class="caption">Figura 7.2: Flujo de eventos de registro en CloudWatch de la función get_image_metadata evidenciando la recepción del image_id.</div>
     </div>
 
     <div class="figure">
-        <img src="img/13_cloudwatch_log_stream_get_metadata.png" alt="CloudWatch Log Stream get_image_metadata">
-        <div class="caption">Figura 7.3: Flujo de eventos de registro en CloudWatch de la función get_image_metadata evidenciando la recepción del image_id.</div>
+        <img src="img/17_cloudwatch_monitoring_dashboard_metrics.png" alt="CloudWatch General Dashboard">
+        <div class="caption">Figura 7.3: Panel general de monitoreo de CloudWatch en AWS Lambda con métricas de invocaciones, duración y 0% de errores.</div>
     </div>
 
     <h3 class="subsection-title">7.2 Estrategias de Optimización y Rendimiento ante Incrementos de Demanda</h3>
@@ -333,7 +373,7 @@ REPORT Duration: 274.84 ms | Billed Duration: 740 ms | Memory: 128 MB | Max Memo
         <li><strong>Ajuste Dinámico de Memoria / CPU:</strong> En Lambda la capacidad de cómputo CPU escala proporcional a la memoria. Aumentar de 128 MB a 256 MB o 512 MB reduce el tiempo de ejecución en más de un 50%, manteniendo costos similares y reduciendo la latencia de respuesta al usuario.</li>
         <li><strong>Provisioned Concurrency:</strong> Elimina los ~450 ms de inicialización (*Cold Starts*) en periodos de alto tráfico, precalentando entornos con el SDK de AWS listo para responder inmediatamente.</li>
         <li><strong>Reutilización de Conexiones TCP / Warm Starts:</strong> Los clientes <code>boto3.client('s3')</code> y <code>boto3.resource('dynamodb')</code> se instancian en el scope global exterior al handler, permitiendo reutilizar sockets HTTPS en llamadas consecutivas.</li>
-        <li><strong>Caché en API Gateway:</strong> Al habilitar API Gateway Caching en <code>GET /metadata/{image_id}</code> con un TTL de 300 segundos, las consultas repetidas se resuelven en la capa de red perimetral (<15 ms), reduciendo costos en DynamoDB en un 90%.</li>
+        <li><strong>Caché en API Gateway:</strong> Al habilitar API Gateway Caching en <code>GET /metadata/{image_id}</code> con un TTL de 300 segundos, las consultas repetidas se resuelven en la capa de red perimetral (&lt;15 ms), reduciendo costos en DynamoDB en un 90%.</li>
         <li><strong>Capacidad On-Demand en DynamoDB:</strong> El modo <code>PAY_PER_REQUEST</code> asegura elasticidad instantánea sin cuellos de botella por aprovisionamiento estático de RCU/WCU.</li>
     </ol>
 
